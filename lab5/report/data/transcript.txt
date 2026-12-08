@@ -1,0 +1,29 @@
+$ python3 hybrid.py keygen --public public.pem --private private.pem --password-env LAB5_DEMO_PASSWORD
+Готово
+exit=0
+$ python3 hybrid.py encrypt message.txt message.txt.enc --key public.pem
+Готово
+exit=0
+$ python3 hybrid.py decrypt message.txt.enc restored-message.txt --key private.pem --password-env LAB5_DEMO_PASSWORD
+Готово
+exit=0
+SHA-256 original message.txt: 12615823cde91309de851282dfeae777236a1b6141d6e88a161bfe03d5288827
+SHA-256 restored message.txt: 12615823cde91309de851282dfeae777236a1b6141d6e88a161bfe03d5288827
+MATCH
+$ python3 hybrid.py encrypt archive.rar archive.rar.enc --key public.pem
+Готово
+exit=0
+$ python3 hybrid.py decrypt archive.rar.enc restored-archive.rar --key private.pem --password-env LAB5_DEMO_PASSWORD
+Готово
+exit=0
+SHA-256 original archive.rar: 81707562d3c37d320376389c928d8427ab5f814596c06f6bcbb6163b14739f1a
+SHA-256 restored archive.rar: 81707562d3c37d320376389c928d8427ab5f814596c06f6bcbb6163b14739f1a
+MATCH
+libarchive: {"format": "RAR", "entry": "message.txt", "bytes": 3560, "sha256": "12615823cde91309de851282dfeae777236a1b6141d6e88a161bfe03d5288827", "verified": true}
+$ python3 hybrid.py decrypt message.txt.enc wrong.txt --key private.pem --password-env LAB5_DEMO_PASSWORD
+Ошибка: Неверный пароль или некорректный PEM-ключ
+exit=1
+$ python3 hybrid.py decrypt damaged.enc damaged.txt --key private.pem --password-env LAB5_DEMO_PASSWORD
+Ошибка: Проверка HMAC не пройдена: файл повреждён или подменён
+exit=1
+AES-128 FIPS 197: 69c4e0d86a7b0430d8cdb78070b4c55a PASS

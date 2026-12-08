@@ -1,0 +1,26 @@
+test_differential_100_blocks (test_lab.AESTests.test_differential_100_blocks) ... ok
+test_fips_vector (test_lab.AESTests.test_fips_vector) ... ok
+test_invalid_sizes (test_lab.AESTests.test_invalid_sizes) ... ok
+test_inverse_transforms (test_lab.AESTests.test_inverse_transforms) ... ok
+test_authenticate_before_plaintext (test_lab.HybridTests.test_authenticate_before_plaintext) ... ok
+test_cli_failure (test_lab.HybridTests.test_cli_failure) ... ok
+test_corrupt_every_field (test_lab.HybridTests.test_corrupt_every_field) ... ok
+test_existing_output_is_preserved (test_lab.HybridTests.test_existing_output_is_preserved) ... ok
+test_fresh_randomness (test_lab.HybridTests.test_fresh_randomness) ... ok
+test_invalid_authenticated_padding (test_lab.HybridTests.test_invalid_authenticated_padding) ... ok
+test_keygen_does_not_overwrite (test_lab.HybridTests.test_keygen_does_not_overwrite) ... ok
+test_keygen_rejects_empty_password_and_same_path (test_lab.HybridTests.test_keygen_rejects_empty_password_and_same_path) ... ok
+test_keygen_rolls_back_failed_pair (test_lab.HybridTests.test_keygen_rolls_back_failed_pair) ... ok
+test_private_key_is_encrypted (test_lab.HybridTests.test_private_key_is_encrypted) ... ok
+test_roundtrip_boundaries (test_lab.HybridTests.test_roundtrip_boundaries) ... ok
+test_same_input_output (test_lab.HybridTests.test_same_input_output) ... ok
+test_small_stream_chunks (test_lab.HybridTests.test_small_stream_chunks) ... ok
+test_text_and_rar (test_lab.HybridTests.test_text_and_rar) ... ok
+test_truncated_and_extended (test_lab.HybridTests.test_truncated_and_extended) ... ok
+test_wrong_password (test_lab.HybridTests.test_wrong_password) ... ok
+test_wrong_private_key (test_lab.HybridTests.test_wrong_private_key) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 4.135s
+
+OK

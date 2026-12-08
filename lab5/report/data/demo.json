@@ -1,0 +1,33 @@
+{
+  "variant": 3,
+  "group_number": 3,
+  "python": "3.12.3",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "cryptography": "41.0.7",
+  "files": [
+    {
+      "name": "message.txt",
+      "bytes": 3560,
+      "encrypted_bytes": 3878,
+      "sha256_original": "12615823cde91309de851282dfeae777236a1b6141d6e88a161bfe03d5288827",
+      "sha256_restored": "12615823cde91309de851282dfeae777236a1b6141d6e88a161bfe03d5288827",
+      "equal": true
+    },
+    {
+      "name": "archive.rar",
+      "bytes": 3630,
+      "encrypted_bytes": 3942,
+      "sha256_original": "81707562d3c37d320376389c928d8427ab5f814596c06f6bcbb6163b14739f1a",
+      "sha256_restored": "81707562d3c37d320376389c928d8427ab5f814596c06f6bcbb6163b14739f1a",
+      "equal": true
+    }
+  ],
+  "rar": {
+    "format": "RAR",
+    "entry": "message.txt",
+    "bytes": 3560,
+    "sha256": "12615823cde91309de851282dfeae777236a1b6141d6e88a161bfe03d5288827",
+    "verified": true
+  },
+  "fips_ciphertext": "69c4e0d86a7b0430d8cdb78070b4c55a"
+}

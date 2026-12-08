@@ -1,0 +1,18 @@
+\begin{table}[H]
+\caption{Размеры файлов до и после шифрования}\label{tab:files}
+\centering
+\begin{tabularx}{\textwidth}{|Y|r|r|}\hline
+Файл & Исходный, байт & Контейнер, байт \\\hline
+message.txt & 3560 & 3878 \\\hline
+archive.rar & 3630 & 3942 \\\hline
+\end{tabularx}
+\end{table}
+\begin{table}[H]
+\caption{Совпадающие SHA-256 исходных и восстановленных файлов}\label{tab:hashes}
+\centering
+\begin{tabularx}{\textwidth}{|l|Y|}\hline
+Файл & SHA-256 (две строки по 32 символа) \\\hline
+message.txt & \texttt{12615823cde91309de851282dfeae777}\newline\texttt{236a1b6141d6e88a161bfe03d5288827} \\\hline
+archive.rar & \texttt{81707562d3c37d320376389c928d8427}\newline\texttt{ab5f814596c06f6bcbb6163b14739f1a} \\\hline
+\end{tabularx}
+\end{table}
