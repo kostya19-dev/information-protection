@@ -1,0 +1,6 @@
+code/out/*
+!code/out/.gitkeep
+code/tests/enc/*
+!code/tests/enc/.gitkeep
+code/tests/dec/*
+!code/tests/dec/.gitkeep
