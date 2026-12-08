@@ -1,0 +1,100 @@
+\documentclass[a4paper,12pt]{extreport}
+
+\usepackage{fontspec}
+\IfFileExists{/mnt/c/Windows/Fonts/times.ttf}{
+  \setmainfont{times.ttf}[Path=/mnt/c/Windows/Fonts/,BoldFont=timesbd.ttf,ItalicFont=timesi.ttf,BoldItalicFont=timesbi.ttf]
+  \setmonofont{consola.ttf}[Path=/mnt/c/Windows/Fonts/,BoldFont=consolab.ttf,ItalicFont=consolai.ttf,Scale=MatchLowercase]
+}{
+  \setmainfont{Times New Roman}
+  \setmonofont{Consolas}[Scale=MatchLowercase]
+}
+\usepackage[english,russian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,float,caption}
+\usepackage{geometry,setspace,indentfirst}
+\usepackage{titlesec,tocloft,enumitem}
+\usepackage{array,tabularx,longtable}
+\usepackage{listings,fvextra}
+\usepackage{tikz,pgfplots}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+\usetikzlibrary{arrows.meta,shapes.geometric,positioning}
+\pgfplotsset{compat=1.18}
+
+\geometry{left=30mm,right=10mm,top=20mm,bottom=20mm}
+\onehalfspacing
+\linespread{1.3}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\frenchspacing
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\makeatletter
+\renewcommand\LARGE{\@setfontsize\LARGE{22pt}{26pt}}
+\renewcommand\Large{\@setfontsize\Large{20pt}{24pt}}
+\renewcommand\large{\@setfontsize\large{16pt}{20pt}}
+\renewcommand{\@biblabel}[1]{#1.}
+\makeatother
+
+\titleformat{\chapter}[block]{\large\bfseries\raggedright}{\thechapter}{0.5em}{}
+\titleformat{\section}[block]{\large\bfseries\raggedright}{\thesection}{0.5em}{}
+\titleformat{\subsection}[block]{\large\bfseries\raggedright}{\thesubsection}{0.5em}{}
+\titleformat{name=\chapter,numberless}[block]{\LARGE\bfseries\centering}{}{0pt}{}
+\titlespacing*{\chapter}{\parindent}{-22pt}{10pt}
+\titlespacing*{\section}{\parindent}{10pt}{10pt}
+\titlespacing*{\subsection}{\parindent}{10pt}{10pt}
+
+\newcommand{\ssr}[1]{\clearpage\phantomsection\chapter*{#1}\addcontentsline{toc}{chapter}{#1}}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cfttoctitlefont}{\hfill\LARGE\bfseries}
+\renewcommand{\cftaftertoctitle}{\hfill\mbox{}}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{20pt}
+\setcounter{tocdepth}{1}
+\addto\captionsrussian{\renewcommand{\contentsname}{СОДЕРЖАНИЕ}}
+\addto\captionsrussian{\renewcommand{\figurename}{Рисунок}}
+\addto\captionsrussian{\renewcommand{\bibname}{СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ}}
+\DeclareCaptionLabelSeparator{dash}{~---~}
+\captionsetup{labelsep=dash,font=normalsize}
+\captionsetup[figure]{justification=centering}
+\captionsetup[table]{justification=raggedright,singlelinecheck=false,position=top}
+\captionsetup[lstlisting]{justification=raggedright,singlelinecheck=false}
+\renewcommand{\lstlistingname}{Листинг}
+
+\setlist{nosep}
+\setlist[itemize]{label=---,leftmargin=1.25cm,itemindent=0.65cm}
+\setlist[enumerate]{label=\arabic*),leftmargin=1.25cm,itemindent=0.55cm}
+\graphicspath{{images/}}
+\renewcommand{\arraystretch}{1.2}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\lstset{
+  language=Python,
+  basicstyle=\small\ttfamily,
+  keywordstyle=\bfseries,
+  numbers=none,
+  frame=single,
+  rulecolor=\color{black},
+  showspaces=false,
+  showstringspaces=false,
+  showtabs=false,
+  tabsize=4,
+  captionpos=t,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  extendedchars=false,
+  abovecaptionskip=6pt,
+  belowcaptionskip=6pt,
+  xleftmargin=5pt,
+  xrightmargin=5pt
+}
+\newcommand{\sourcefile}[3]{
+  \begingroup
+  \singlespacing
+  \captionof{lstlisting}{#2}\label{#3}
+  \VerbatimInput[fontsize=\small,frame=single,breaklines=true,breakanywhere=true,framesep=3pt,xleftmargin=5pt,xrightmargin=5pt]{#1}
+  \endgroup
+}
+\hypersetup{pdftitle={Лабораторная работа 4. RSA. Вариант 3},pdfauthor={Атаев К. А.}}

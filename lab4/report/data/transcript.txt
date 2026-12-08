@@ -1,0 +1,191 @@
+$ python3 rsa.py variant
+{
+  "variant": 3,
+  "p": 73,
+  "q": 71,
+  "e": 23,
+  "M": 1527,
+  "n": 5183,
+  "phi": 5040,
+  "gcd": 1,
+  "x": -1753,
+  "y": 8,
+  "d": 3287,
+  "C": 3031,
+  "restored": 1527,
+  "euclid": [
+    [
+      5040,
+      23,
+      219,
+      3
+    ],
+    [
+      23,
+      3,
+      7,
+      2
+    ],
+    [
+      3,
+      2,
+      1,
+      1
+    ],
+    [
+      2,
+      1,
+      2,
+      0
+    ]
+  ],
+  "encrypt_steps": [
+    {
+      "bit": 1,
+      "square": 1,
+      "result": 1527
+    },
+    {
+      "bit": 0,
+      "square": 4562,
+      "result": 4562
+    },
+    {
+      "bit": 1,
+      "square": 2099,
+      "result": 2079
+    },
+    {
+      "bit": 1,
+      "square": 4802,
+      "result": 3892
+    },
+    {
+      "bit": 1,
+      "square": 2938,
+      "result": 3031
+    }
+  ],
+  "decrypt_steps": [
+    {
+      "bit": 1,
+      "square": 1,
+      "result": 3031
+    },
+    {
+      "bit": 1,
+      "square": 2685,
+      "result": 925
+    },
+    {
+      "bit": 0,
+      "square": 430,
+      "result": 430
+    },
+    {
+      "bit": 0,
+      "square": 3495,
+      "result": 3495
+    },
+    {
+      "bit": 1,
+      "square": 3877,
+      "result": 1326
+    },
+    {
+      "bit": 1,
+      "square": 1239,
+      "result": 2917
+    },
+    {
+      "bit": 0,
+      "square": 3586,
+      "result": 3586
+    },
+    {
+      "bit": 1,
+      "square": 373,
+      "result": 669
+    },
+    {
+      "bit": 0,
+      "square": 1823,
+      "result": 1823
+    },
+    {
+      "bit": 1,
+      "square": 1026,
+      "result": 6
+    },
+    {
+      "bit": 1,
+      "square": 36,
+      "result": 273
+    },
+    {
+      "bit": 1,
+      "square": 1967,
+      "result": 1527
+    }
+  ],
+  "builtin_matches": true,
+  "deterministic": true,
+  "multiplicative": {
+    "m1": 12,
+    "m2": 34,
+    "c1": 2069,
+    "c2": 2252,
+    "product": 5054,
+    "encrypted_product": 5054
+  }
+}
+$ python3 rsa.py encrypt --key /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/public.key --in /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/sample.pdf --out /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/sample.pdf.enc
+Готово: /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/sample.pdf.enc
+$ python3 rsa.py decrypt --key /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/private.key --in /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/sample.pdf.enc --out /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/restored-sample.pdf --crt
+Готово: /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/restored-sample.pdf
+$ python3 rsa.py encrypt --key /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/public.key --in /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/russian.txt --out /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/russian.txt.enc
+Готово: /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/russian.txt.enc
+$ python3 rsa.py decrypt --key /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/private.key --in /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/russian.txt.enc --out /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/restored-russian.txt --crt
+Готово: /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/restored-russian.txt
+$ python3 rsa.py encrypt --key /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/public.key --in /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/empty.bin --out /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/empty.bin.enc
+Готово: /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/empty.bin.enc
+$ python3 rsa.py decrypt --key /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/private.key --in /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/empty.bin.enc --out /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/restored-empty.bin --crt
+Готово: /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/restored-empty.bin
+$ python3 rsa.py encrypt --key /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/public.key --in /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/one.bin --out /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/one.bin.enc
+Готово: /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/one.bin.enc
+$ python3 rsa.py decrypt --key /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/private.key --in /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/one.bin.enc --out /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/restored-one.bin --crt
+Готово: /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/restored-one.bin
+$ python3 rsa.py encrypt --key /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/public.key --in /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/exact-block.bin --out /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/exact-block.bin.enc
+Готово: /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/exact-block.bin.enc
+$ python3 rsa.py decrypt --key /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/private.key --in /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/exact-block.bin.enc --out /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/restored-exact-block.bin --crt
+Готово: /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/restored-exact-block.bin
+$ python3 rsa.py encrypt --key /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/public.key --in /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/two-blocks.bin --out /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/two-blocks.bin.enc
+Готово: /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/two-blocks.bin.enc
+$ python3 rsa.py decrypt --key /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/private.key --in /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/two-blocks.bin.enc --out /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/restored-two-blocks.bin --crt
+Готово: /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/restored-two-blocks.bin
+$ python3 rsa.py sign --key /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/private.key --in /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/russian.txt --sig /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/russian.sig --crt
+Подпись сохранена: /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/russian.sig
+$ python3 rsa.py verify --key /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/public.key --in /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/russian.txt --sig /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/russian.sig
+Подпись действительна.
+$ python3 rsa.py decrypt --key /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/public.key --in /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/russian.txt.enc --out /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/preserved.bin
+Ошибка: Требуется ключ типа private
+$ python3 rsa.py decrypt --key /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/private.key --in /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/broken.enc --out /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/preserved.bin --crt
+Ошибка: Повреждённый блок шифротекста
+$ python3 rsa.py genkeys --bits 1024 --pub /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/other.pub --priv /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/other.priv
+Созданы ключи RSA-1024: /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/other.pub, /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/other.priv
+$ python3 rsa.py decrypt --key /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/other.priv --in /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/russian.txt.enc --out /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/preserved.bin
+Ошибка: Неверный формат контейнера или длина ключа
+$ python3 rsa.py verify --key /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/public.key --in /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/changed.txt --sig /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/russian.sig
+Ошибка: Подпись недействительна: файл или подпись изменены
+$ python3 rsa.py hybrid-encrypt --key /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/public.key --in /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/sample.pdf --out /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/hybrid.enc
+Готово: /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/hybrid.enc
+$ python3 rsa.py hybrid-decrypt --key /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/private.key --in /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/hybrid.enc --out /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/hybrid-restored.pdf --crt
+Готово: /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/hybrid-restored.pdf
+$ python3 rsa.py encrypt-text --key /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/public.key --value Привет, RSA!
+TEFCNFJTQQoBgAAAAAAAAAASmdUhyv/NQlfZTnMI4LNVGGwiNs7XwuEK6Ur0LR5a8DClD4+ia4q5ntdS2+xYAn9rh7hb4dZPTzcDeMzXdOH7lhLpLb02188DpLzspa5qHZ8HrI0CbZSsnnCUu/7ZfvGY/TD6IUCm+JVQZjuzL5uKGfrWoGwqK95n59NgySUB/7gs2K/LoBLo8e1aU/0COAnT34/gUC7FKBxPW+2Ad9MlydOKA4/Jpt3CnTo8+ZZtomkVfQ1CH/zCKiOOp6mo2l61EZjrFlG/x2F+KKH7B8Wyl5dToOnDjKzhGgMuRUnI92kOsBR+mCWa1FOC+qFbY8sFRZl3r8AQ42CdSFMjGvmh0tjeJy5l/IZ6UBQfiIm375jBg3jtKNE95Tb0UZ4NtCAe8AyX/FR1vbwcAJuLvtrw7U7HWjok2QvUWPLmPNX0UJuHePQgDPGlBra0OO4wTjwbPRFUDC7lRFdQmxUNpC7L4mjGWqphSacGtorRt0+mLu3LDeYPqx8V+holkYN9YDPz3e0LJsemkWvP8ns6SI7uo5vIkYsMa0O3/O2fkBUHhtfZUGtA3AyoDbvhmKaKsScuEBkqWi/kRNlU84HDySdLfg==
+$ python3 rsa.py decrypt-text --key /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/private.key --value TEFCNFJTQQoBgAAAAAAAAAASmdUhyv/NQlfZTnMI4LNVGGwiNs7XwuEK6Ur0LR5a8DClD4+ia4q5ntdS2+xYAn9rh7hb4dZPTzcDeMzXdOH7lhLpLb02188DpLzspa5qHZ8HrI0CbZSsnnCUu/7ZfvGY/TD6IUCm+JVQZjuzL5uKGfrWoGwqK95n59NgySUB/7gs2K/LoBLo8e1aU/0COAnT34/gUC7FKBxPW+2Ad9MlydOKA4/Jpt3CnTo8+ZZtomkVfQ1CH/zCKiOOp6mo2l61EZjrFlG/x2F+KKH7B8Wyl5dToOnDjKzhGgMuRUnI92kOsBR+mCWa1FOC+qFbY8sFRZl3r8AQ42CdSFMjGvmh0tjeJy5l/IZ6UBQfiIm375jBg3jtKNE95Tb0UZ4NtCAe8AyX/FR1vbwcAJuLvtrw7U7HWjok2QvUWPLmPNX0UJuHePQgDPGlBra0OO4wTjwbPRFUDC7lRFdQmxUNpC7L4mjGWqphSacGtorRt0+mLu3LDeYPqx8V+holkYN9YDPz3e0LJsemkWvP8ns6SI7uo5vIkYsMa0O3/O2fkBUHhtfZUGtA3AyoDbvhmKaKsScuEBkqWi/kRNlU84HDySdLfg== --crt
+Привет, RSA!
+$ python3 rsa.py encrypt-number --key /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/public.key --value 1527
+541248602243606683219308606161860068658134212363907632554249880853063297899669186410439107733944000822654596116512650111338514911465044728483832736957064932893270696654621874556044789684800062759956709959358152651624994256977812614767889720172088627205584612977552710434020277326790684145399892046139422805562622945129822369242825162883552277808397762908038830685290083034595335321308468748231461762184312459154261659569806230673356097246983069683188725631648860275989978755423181920795798670290175558942765346850131979869881759217628094771956351304632349252759610255258212926520592747788109811488195676200685865324770433554119652038743019905651854174020523015399349731512029797265186750084231173340882568993004964169765422488314764861664958257659751819371519457835241226986372764314340002112695733367149818338483005559743537960968107740119765643619093569159149195250888752820743359412085982215907246226550277066588422190914
+$ python3 rsa.py decrypt-number --key /home/kosty/myhome/sem7/inf_protection/lab4/code/out/demo/run-huz3gftx/private.key --value 541248602243606683219308606161860068658134212363907632554249880853063297899669186410439107733944000822654596116512650111338514911465044728483832736957064932893270696654621874556044789684800062759956709959358152651624994256977812614767889720172088627205584612977552710434020277326790684145399892046139422805562622945129822369242825162883552277808397762908038830685290083034595335321308468748231461762184312459154261659569806230673356097246983069683188725631648860275989978755423181920795798670290175558942765346850131979869881759217628094771956351304632349252759610255258212926520592747788109811488195676200685865324770433554119652038743019905651854174020523015399349731512029797265186750084231173340882568993004964169765422488314764861664958257659751819371519457835241226986372764314340002112695733367149818338483005559743537960968107740119765643619093569159149195250888752820743359412085982215907246226550277066588422190914 --crt
+1527

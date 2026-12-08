@@ -1,0 +1,36 @@
+{
+  "python": "3.12.3",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "file_bytes": 102400,
+  "sha256": "27783e87963a4efb6829b531c9ba57b44f45797f6770bd637fbf0d807cbdbae0",
+  "repetitions": 1,
+  "results": [
+    {
+      "bits": 1024,
+      "generate_s": 0.5593004739998833,
+      "encrypt_s": 0.051426799000182655,
+      "decrypt_s": 4.208422916000018,
+      "crt_s": 1.5248757159999968,
+      "speedup": 2.7598465054184302,
+      "cipher_bytes": 103378
+    },
+    {
+      "bits": 2048,
+      "generate_s": 3.2235279799999716,
+      "encrypt_s": 0.07084224699997321,
+      "decrypt_s": 14.906354566000118,
+      "crt_s": 4.104682416999822,
+      "speedup": 3.6315488146572403,
+      "cipher_bytes": 102994
+    },
+    {
+      "bits": 3072,
+      "generate_s": 18.603329304,
+      "encrypt_s": 0.12580700199987405,
+      "decrypt_s": 28.543809967000016,
+      "crt_s": 8.65627498799995,
+      "speedup": 3.297470332974614,
+      "cipher_bytes": 102994
+    }
+  ]
+}

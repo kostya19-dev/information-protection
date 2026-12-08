@@ -1,0 +1,87 @@
+\chapter{Технологическая часть}
+
+В данном разделе описаны средства реализации, структура программы и результаты функциональных проверок.
+
+\section{Средства реализации}
+
+Программа написана на Python. Основные режимы используют стандартную библиотеку: длинные целые числа, \texttt{secrets}, \texttt{hashlib}, \texttt{json} и средства файлового ввода-вывода. Готовые функции RSA не используются. Библиотека \texttt{cryptography} применяется только для AES-GCM, что допускается заданием~\cite{task}.
+
+\section{Структура программы}
+
+Назначение основных модулей представлено в таблице~\ref{tab:modules}. Их исходные тексты приведены в приложении~А: арифметика~--- в листинге~\ref{lst:arithmetic}, ключевые операции~--- в листинге~\ref{lst:keys}, обработка файлов~--- в листингах~\ref{lst:storage} и~\ref{lst:formats}, командная строка~--- в листинге~\ref{lst:cli}.
+
+\begin{table}[H]
+  \centering
+  \caption{Основные модули программы}
+  \label{tab:modules}
+  \begin{tabularx}{\textwidth}{|p{3.7cm}|Y|}
+    \hline
+    Модуль & Назначение\\ \hline
+    \texttt{arithmetic.py} & Возведение в степень, алгоритм Евклида, обратный элемент и тест Миллера--Рабина\\ \hline
+    \texttt{keys.py} & Генерация, проверка и сериализация ключей, операции RSA и КТО\\ \hline
+    \texttt{storage.py} & Проверка путей, точное чтение, атомарная запись результата\\ \hline
+    \texttt{formats.py} & Контейнеры, подпись и гибридный режим\\ \hline
+    \texttt{rsa.py} & Разбор аргументов и сообщения об ошибках\\ \hline
+  \end{tabularx}
+\end{table}
+
+\section{Запуск программы}
+
+Пути к ключам, входному и выходному файлам задаются аргументами командной строки. Пример запуска из каталога \texttt{code} приведён в листинге~\ref{lst:commands}.
+
+\begin{singlespace}
+\begin{lstlisting}[language=bash,caption={Генерация ключей и шифрование PDF},label={lst:commands}]
+python3 rsa.py genkeys --bits 3072 \
+  --pub public.key --priv private.key
+python3 rsa.py encrypt --key public.key \
+  --in sample.pdf --out sample.enc
+python3 rsa.py decrypt --key private.key \
+  --in sample.enc --out restored.pdf --crt
+cmp sample.pdf restored.pdf
+\end{lstlisting}
+\end{singlespace}
+
+Команда \texttt{variant} выводит расчёт варианта~3. Для чисел предусмотрены команды \texttt{encrypt-number} и \texttt{decrypt-number}, для текста~--- \texttt{encrypt-text} и \texttt{decrypt-text}. Подпись выполняется командами \texttt{sign} и \texttt{verify}; гибридные режимы~--- командами \texttt{hybrid-encrypt} и \texttt{hybrid-decrypt}. Флаг \texttt{--crt} включает КТО.
+
+При неверном ключе, повреждении файла или ошибке ввода-вывода программа выводит сообщение и возвращает код~1. Ошибки аргументов возвращают код~2. Открытый ключ при расшифровании отклоняется.
+
+\section{Функциональные тесты}
+
+Команда \texttt{python3 -m unittest discover -s tests -v} завершилась успешно: выполнено 10 тестовых методов с вложенными проверками. Основные случаи представлены в таблице~\ref{tab:tests}.
+
+\begin{table}[H]
+  \centering
+  \caption{Функциональные проверки}
+  \label{tab:tests}
+  \begin{tabularx}{\textwidth}{|p{6.9cm}|Y|}
+    \hline
+    Проверка & Результат\\ \hline
+    200 сравнений возведения в степень с \texttt{pow} & Совпадение\\ \hline
+    Тождества Безу и обратный элемент & Подтверждены\\ \hline
+    Простые, составные и псевдопростые числа & Ожидаемые результаты\\ \hline
+    Обычное RSA и КТО & Одинаковые открытые данные\\ \hline
+    Пустой файл, нули, границы блоков & Побайтовое восстановление\\ \hline
+    Открытый или чужой ключ & Отказ\\ \hline
+    Изменение, обрезка, лишние байты & Отказ\\ \hline
+    Изменение подписанного файла & Подпись отклонена\\ \hline
+    Ошибка при существующем выходе & Старый файл сохранён\\ \hline
+    Неверный тег AES-GCM & Отказ, выход сохранён\\ \hline
+  \end{tabularx}
+\end{table}
+
+Фрагмент фактического вывода файловой демонстрации приведён в листинге~\ref{lst:console}. Полный протокол сохранён в \path{data/transcript.txt}.
+
+\begin{singlespace}
+\captionof{lstlisting}{Результаты проверок подписи и ошибочных входных данных}\label{lst:console}
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,framesep=3pt]
+Подпись действительна.
+Ошибка: Требуется ключ типа private
+Ошибка: Повреждённый блок шифротекста
+Ошибка: Неверный формат контейнера или длина ключа
+Ошибка: Подпись недействительна: файл или подпись изменены
+\end{Verbatim}
+\end{singlespace}
+
+\section*{Вывод}
+
+Реализована программа с командным интерфейсом и обработкой ошибок. Функциональные проверки подтвердили корректность арифметики, файлового преобразования и дополнительных режимов.

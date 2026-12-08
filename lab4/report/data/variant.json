@@ -1,0 +1,140 @@
+{
+  "variant": 3,
+  "p": 73,
+  "q": 71,
+  "e": 23,
+  "M": 1527,
+  "n": 5183,
+  "phi": 5040,
+  "gcd": 1,
+  "x": -1753,
+  "y": 8,
+  "d": 3287,
+  "C": 3031,
+  "restored": 1527,
+  "euclid": [
+    [
+      5040,
+      23,
+      219,
+      3
+    ],
+    [
+      23,
+      3,
+      7,
+      2
+    ],
+    [
+      3,
+      2,
+      1,
+      1
+    ],
+    [
+      2,
+      1,
+      2,
+      0
+    ]
+  ],
+  "encrypt_steps": [
+    {
+      "bit": 1,
+      "square": 1,
+      "result": 1527
+    },
+    {
+      "bit": 0,
+      "square": 4562,
+      "result": 4562
+    },
+    {
+      "bit": 1,
+      "square": 2099,
+      "result": 2079
+    },
+    {
+      "bit": 1,
+      "square": 4802,
+      "result": 3892
+    },
+    {
+      "bit": 1,
+      "square": 2938,
+      "result": 3031
+    }
+  ],
+  "decrypt_steps": [
+    {
+      "bit": 1,
+      "square": 1,
+      "result": 3031
+    },
+    {
+      "bit": 1,
+      "square": 2685,
+      "result": 925
+    },
+    {
+      "bit": 0,
+      "square": 430,
+      "result": 430
+    },
+    {
+      "bit": 0,
+      "square": 3495,
+      "result": 3495
+    },
+    {
+      "bit": 1,
+      "square": 3877,
+      "result": 1326
+    },
+    {
+      "bit": 1,
+      "square": 1239,
+      "result": 2917
+    },
+    {
+      "bit": 0,
+      "square": 3586,
+      "result": 3586
+    },
+    {
+      "bit": 1,
+      "square": 373,
+      "result": 669
+    },
+    {
+      "bit": 0,
+      "square": 1823,
+      "result": 1823
+    },
+    {
+      "bit": 1,
+      "square": 1026,
+      "result": 6
+    },
+    {
+      "bit": 1,
+      "square": 36,
+      "result": 273
+    },
+    {
+      "bit": 1,
+      "square": 1967,
+      "result": 1527
+    }
+  ],
+  "builtin_matches": true,
+  "deterministic": true,
+  "multiplicative": {
+    "m1": 12,
+    "m2": 34,
+    "c1": 2069,
+    "c2": 2252,
+    "product": 5054,
+    "encrypted_product": 5054
+  }
+}
