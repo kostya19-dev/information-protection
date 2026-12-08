@@ -1,0 +1,14 @@
+test_avalanche (test_lab6.Lab6Tests.test_avalanche) ... ok
+test_collision (test_lab6.Lab6Tests.test_collision) ... ok
+test_crc (test_lab6.Lab6Tests.test_crc) ... ok
+test_hamming (test_lab6.Lab6Tests.test_hamming) ... ok
+test_manual_hmac (test_lab6.Lab6Tests.test_manual_hmac) ... ok
+test_passwords (test_lab6.Lab6Tests.test_passwords) ... ok
+test_truncation (test_lab6.Lab6Tests.test_truncation) ... ok
+test_variant (test_lab6.Lab6Tests.test_variant) ... ok
+test_verification (test_lab6.Lab6Tests.test_verification) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.699s
+
+OK
