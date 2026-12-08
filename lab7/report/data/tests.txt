@@ -1,0 +1,14 @@
+test_empty (test_vigenere.VigenereTests.test_empty) ... ok
+test_ic (test_vigenere.VigenereTests.test_ic) ... ok
+test_invalid_key (test_vigenere.VigenereTests.test_invalid_key) ... ok
+test_kasiski (test_vigenere.VigenereTests.test_kasiski) ... ok
+test_key_position (test_vigenere.VigenereTests.test_key_position) ... ok
+test_known_vector (test_vigenere.VigenereTests.test_known_vector) ... ok
+test_preservation (test_vigenere.VigenereTests.test_preservation) ... ok
+test_recovery_known_corpus (test_vigenere.VigenereTests.test_recovery_known_corpus) ... ok
+test_teacher (test_vigenere.VigenereTests.test_teacher) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 3.262s
+
+OK
