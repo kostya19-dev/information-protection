@@ -1,0 +1,163 @@
+mkdir -p out
+go build -o out/rsa ./src
+go test ./... -v
+=== RUN   TestMillerRabin
+--- PASS: TestMillerRabin (0.01s)
+=== RUN   TestGeneratedKey
+--- PASS: TestGeneratedKey (0.10s)
+=== RUN   TestPBKDF2Vectors
+--- PASS: TestPBKDF2Vectors (0.00s)
+=== RUN   TestProtectedKeys
+--- PASS: TestProtectedKeys (1.23s)
+=== RUN   TestBoundaryRoundTrips
+=== RUN   TestBoundaryRoundTrips/0
+=== RUN   TestBoundaryRoundTrips/1
+=== RUN   TestBoundaryRoundTrips/190
+=== RUN   TestBoundaryRoundTrips/191
+=== RUN   TestBoundaryRoundTrips/256
+=== RUN   TestBoundaryRoundTrips/257
+=== RUN   TestBoundaryRoundTrips/65535
+=== RUN   TestBoundaryRoundTrips/65536
+=== RUN   TestBoundaryRoundTrips/65537
+=== RUN   TestBoundaryRoundTrips/196625
+--- PASS: TestBoundaryRoundTrips (0.04s)
+    --- PASS: TestBoundaryRoundTrips/0 (0.00s)
+    --- PASS: TestBoundaryRoundTrips/1 (0.00s)
+    --- PASS: TestBoundaryRoundTrips/190 (0.00s)
+    --- PASS: TestBoundaryRoundTrips/191 (0.00s)
+    --- PASS: TestBoundaryRoundTrips/256 (0.00s)
+    --- PASS: TestBoundaryRoundTrips/257 (0.00s)
+    --- PASS: TestBoundaryRoundTrips/65535 (0.00s)
+    --- PASS: TestBoundaryRoundTrips/65536 (0.00s)
+    --- PASS: TestBoundaryRoundTrips/65537 (0.00s)
+    --- PASS: TestBoundaryRoundTrips/196625 (0.01s)
+=== RUN   TestContainerTampering
+=== RUN   TestContainerTampering/removed_block
+=== RUN   TestContainerTampering/empty
+=== RUN   TestContainerTampering/no_final_record
+=== RUN   TestContainerTampering/modified_byte_269
+=== RUN   TestContainerTampering/modified_byte_270
+=== RUN   TestContainerTampering/modified_byte_274
+=== RUN   TestContainerTampering/modified_byte_196994
+=== RUN   TestContainerTampering/header_truncated
+=== RUN   TestContainerTampering/extra_bytes
+=== RUN   TestContainerTampering/modified_byte_0
+=== RUN   TestContainerTampering/modified_byte_10
+=== RUN   TestContainerTampering/duplicated_block
+=== RUN   TestContainerTampering/modified_byte_8
+=== RUN   TestContainerTampering/swapped_blocks
+=== RUN   TestContainerTampering/last_tag_truncated
+=== RUN   TestContainerTampering/first_block_only
+--- PASS: TestContainerTampering (0.03s)
+    --- PASS: TestContainerTampering/removed_block (0.00s)
+    --- PASS: TestContainerTampering/empty (0.00s)
+    --- PASS: TestContainerTampering/no_final_record (0.00s)
+    --- PASS: TestContainerTampering/modified_byte_269 (0.00s)
+    --- PASS: TestContainerTampering/modified_byte_270 (0.00s)
+    --- PASS: TestContainerTampering/modified_byte_274 (0.00s)
+    --- PASS: TestContainerTampering/modified_byte_196994 (0.00s)
+    --- PASS: TestContainerTampering/header_truncated (0.00s)
+    --- PASS: TestContainerTampering/extra_bytes (0.00s)
+    --- PASS: TestContainerTampering/modified_byte_0 (0.00s)
+    --- PASS: TestContainerTampering/modified_byte_10 (0.00s)
+    --- PASS: TestContainerTampering/duplicated_block (0.00s)
+    --- PASS: TestContainerTampering/modified_byte_8 (0.00s)
+    --- PASS: TestContainerTampering/swapped_blocks (0.00s)
+    --- PASS: TestContainerTampering/last_tag_truncated (0.00s)
+    --- PASS: TestContainerTampering/first_block_only (0.00s)
+=== RUN   TestSignatureFailures
+--- PASS: TestSignatureFailures (0.00s)
+=== RUN   TestCLIAndAtomicOutput
+--- PASS: TestCLIAndAtomicOutput (2.07s)
+=== RUN   TestPasswordFileAndNewFiles
+--- PASS: TestPasswordFileAndNewFiles (0.01s)
+PASS
+ok  	rsa-system/src	4.185s
+go vet ./...
+python3 tests/demo.py
+0 байт: восстановление и подпись OK
+1 байт: восстановление и подпись OK
+190 байт: восстановление и подпись OK
+191 байт: восстановление и подпись OK
+256 байт: восстановление и подпись OK
+257 байт: восстановление и подпись OK
+65535 байт: восстановление и подпись OK
+65536 байт: восстановление и подпись OK
+65537 байт: восстановление и подпись OK
+5242897 байт: восстановление и подпись OK
+Отказы при неверном пароле, повреждении и изменении подписанного файла: OK
+Результаты: /home/kosty/myhome/sem7/inf_protection/lab3/code/out/demo/run-o8_lpj90
+go test ./... -v
+=== RUN   TestMillerRabin
+--- PASS: TestMillerRabin (0.01s)
+=== RUN   TestGeneratedKey
+--- PASS: TestGeneratedKey (0.11s)
+=== RUN   TestPBKDF2Vectors
+--- PASS: TestPBKDF2Vectors (0.00s)
+=== RUN   TestProtectedKeys
+--- PASS: TestProtectedKeys (2.36s)
+=== RUN   TestBoundaryRoundTrips
+=== RUN   TestBoundaryRoundTrips/0
+=== RUN   TestBoundaryRoundTrips/1
+=== RUN   TestBoundaryRoundTrips/190
+=== RUN   TestBoundaryRoundTrips/191
+=== RUN   TestBoundaryRoundTrips/256
+=== RUN   TestBoundaryRoundTrips/257
+=== RUN   TestBoundaryRoundTrips/65535
+=== RUN   TestBoundaryRoundTrips/65536
+=== RUN   TestBoundaryRoundTrips/65537
+=== RUN   TestBoundaryRoundTrips/196625
+--- PASS: TestBoundaryRoundTrips (0.05s)
+    --- PASS: TestBoundaryRoundTrips/0 (0.00s)
+    --- PASS: TestBoundaryRoundTrips/1 (0.00s)
+    --- PASS: TestBoundaryRoundTrips/190 (0.00s)
+    --- PASS: TestBoundaryRoundTrips/191 (0.00s)
+    --- PASS: TestBoundaryRoundTrips/256 (0.00s)
+    --- PASS: TestBoundaryRoundTrips/257 (0.00s)
+    --- PASS: TestBoundaryRoundTrips/65535 (0.01s)
+    --- PASS: TestBoundaryRoundTrips/65536 (0.01s)
+    --- PASS: TestBoundaryRoundTrips/65537 (0.00s)
+    --- PASS: TestBoundaryRoundTrips/196625 (0.01s)
+=== RUN   TestContainerTampering
+=== RUN   TestContainerTampering/empty
+=== RUN   TestContainerTampering/first_block_only
+=== RUN   TestContainerTampering/extra_bytes
+=== RUN   TestContainerTampering/modified_byte_0
+=== RUN   TestContainerTampering/modified_byte_10
+=== RUN   TestContainerTampering/modified_byte_269
+=== RUN   TestContainerTampering/modified_byte_274
+=== RUN   TestContainerTampering/last_tag_truncated
+=== RUN   TestContainerTampering/modified_byte_8
+=== RUN   TestContainerTampering/modified_byte_270
+=== RUN   TestContainerTampering/swapped_blocks
+=== RUN   TestContainerTampering/no_final_record
+=== RUN   TestContainerTampering/duplicated_block
+=== RUN   TestContainerTampering/header_truncated
+=== RUN   TestContainerTampering/modified_byte_196994
+=== RUN   TestContainerTampering/removed_block
+--- PASS: TestContainerTampering (0.03s)
+    --- PASS: TestContainerTampering/empty (0.00s)
+    --- PASS: TestContainerTampering/first_block_only (0.00s)
+    --- PASS: TestContainerTampering/extra_bytes (0.00s)
+    --- PASS: TestContainerTampering/modified_byte_0 (0.00s)
+    --- PASS: TestContainerTampering/modified_byte_10 (0.00s)
+    --- PASS: TestContainerTampering/modified_byte_269 (0.00s)
+    --- PASS: TestContainerTampering/modified_byte_274 (0.00s)
+    --- PASS: TestContainerTampering/last_tag_truncated (0.00s)
+    --- PASS: TestContainerTampering/modified_byte_8 (0.00s)
+    --- PASS: TestContainerTampering/modified_byte_270 (0.00s)
+    --- PASS: TestContainerTampering/swapped_blocks (0.00s)
+    --- PASS: TestContainerTampering/no_final_record (0.00s)
+    --- PASS: TestContainerTampering/duplicated_block (0.00s)
+    --- PASS: TestContainerTampering/header_truncated (0.00s)
+    --- PASS: TestContainerTampering/modified_byte_196994 (0.00s)
+    --- PASS: TestContainerTampering/removed_block (0.00s)
+=== RUN   TestSignatureFailures
+--- PASS: TestSignatureFailures (0.00s)
+=== RUN   TestCLIAndAtomicOutput
+--- PASS: TestCLIAndAtomicOutput (2.48s)
+=== RUN   TestPasswordFileAndNewFiles
+--- PASS: TestPasswordFileAndNewFiles (0.01s)
+PASS
+ok  	rsa-system/src	5.427s
+go vet ./...

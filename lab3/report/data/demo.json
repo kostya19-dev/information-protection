@@ -1,0 +1,66 @@
+[
+  {
+    "size": 0,
+    "cipher_size": 290,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "result": "OK"
+  },
+  {
+    "size": 1,
+    "cipher_size": 311,
+    "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+    "result": "OK"
+  },
+  {
+    "size": 190,
+    "cipher_size": 500,
+    "sha256": "b454dbe07fb100ea743cd193ea1953a9e6d62a07fde0f3325c362e4f3d7b694f",
+    "result": "OK"
+  },
+  {
+    "size": 191,
+    "cipher_size": 501,
+    "sha256": "d280f473c251cb75c91880ea0eca2a2f1cda3152bef54a38c4a3aedad615c819",
+    "result": "OK"
+  },
+  {
+    "size": 256,
+    "cipher_size": 566,
+    "sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+    "result": "OK"
+  },
+  {
+    "size": 257,
+    "cipher_size": 567,
+    "sha256": "54acfbfedc4d8da40f76f275e1a98f10af8ef1fb9fb39e5a67a00aabcbe6597c",
+    "result": "OK"
+  },
+  {
+    "size": 65535,
+    "cipher_size": 65845,
+    "sha256": "5f1bf999bcba5e05d4c34a13710d2e4bff005877874dcce49ac87af61076231e",
+    "result": "OK"
+  },
+  {
+    "size": 65536,
+    "cipher_size": 65846,
+    "sha256": "7daca2095d0438260fa849183dfc67faa459fdf4936e1bc91eec6b281b27e4c2",
+    "result": "OK"
+  },
+  {
+    "size": 65537,
+    "cipher_size": 65867,
+    "sha256": "2deb0bd2129a9d3aed91e3cff58b3993752be549642890a3e853ec1065f9b617",
+    "result": "OK"
+  },
+  {
+    "size": 5242897,
+    "cipher_size": 5244807,
+    "sha256": "732df94bc2b263d03992bc8f8858ab72863d04ced999b95f3552fd2f48270a1d",
+    "result": "OK"
+  },
+  {
+    "check": "Неверный пароль, повреждение, изменённый файл, перезапись ключей",
+    "result": "отказ"
+  }
+]

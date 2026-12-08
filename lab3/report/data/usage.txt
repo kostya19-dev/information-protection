@@ -1,0 +1,10 @@
+make build
+read -r -s -p 'Мастер-пароль: ' LAB3_PASSWORD
+export LAB3_PASSWORD
+./out/rsa keygen -bits 2048 -public out/public.json -private out/private.json
+./out/rsa encrypt -public out/public.json -in input.bin -out out/data.rsa
+./out/rsa decrypt -private out/private.json -in out/data.rsa -out out/restored.bin
+./out/rsa sign -private out/private.json -in input.bin -sig out/input.sig
+./out/rsa verify -public out/public.json -in input.bin -sig out/input.sig
+cmp input.bin out/restored.bin
+unset LAB3_PASSWORD
